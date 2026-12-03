@@ -1,6 +1,7 @@
 // Real recordings load only after Play; leaving the page or viewport pauses them.
 (() => {
   document.querySelectorAll('[data-project-media]').forEach(panel => {
+    const name = panel.dataset.mediaName || 'Vid2Tab';
     const video = panel.querySelector('video');
     const poster = panel.querySelector('.project-poster');
     const button = panel.querySelector('.project-media-toggle');
@@ -11,14 +12,14 @@
     let desiredPlaying = false;
     let generation = 0;
     let hasPlayed = false;
-    let fallback = !video.canPlayType('video/mp4');
+    let fallback = panel.dataset.mediaFormat === 'gif' || !video.canPlayType('video/mp4');
     video.muted = true;
     video.autoplay = false;
     button.hidden = false;
 
     function render(playing) {
       button.dataset.paused = String(!playing);
-      button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} Vid2Tab demo`);
+      button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${name} demo`);
       label.textContent = playing ? 'Pause' : 'Play';
       video.hidden = fallback || !hasPlayed;
       poster.hidden = !fallback && hasPlayed;
@@ -50,7 +51,7 @@
         if (request !== generation || fallback) return;
         desiredPlaying = false;
         render(false);
-        status.textContent = 'Press Play to watch the Vid2Tab demo.';
+        status.textContent = `Press Play to watch the ${name} demo.`;
       }
     }
     button.addEventListener('click', () => desiredPlaying ? pause() : play());

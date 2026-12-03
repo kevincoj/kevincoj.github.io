@@ -183,3 +183,12 @@ html:not(.js) .project .explore[data-details]{display:none}
 .story-result figcaption{font-size:12px;line-height:1.6;color:#51524e;margin-top:10px}
 .project-preview .walkthrough-caption{font-size:12px;line-height:1.6;color:#51524e;margin:8px 0 0;max-width:60ch}
 @media(max-width:560px){.project-story{padding-top:22px;margin-top:8px}.project-story>h3{font-size:30px;margin-bottom:28px}.project-story h4{font-size:25px}.project-story .story-section{margin-bottom:28px}}
+
+/* Approved colored demo mats: preserve the white editorial project rows. */
+#vid2tab{--demo-mat:#a6b7e9}
+#speedate{--demo-mat:#d7e4c7}
+#teachla{--demo-mat:#f5dc77}
+.project-preview .media{background:var(--demo-mat);padding:28px}
+.project-preview .preview-stage{background:var(--demo-mat)}
+.project .explore:hover,.project .project-media-toggle:hover{background:var(--demo-mat);color:#171715}
+@media(max-width:700px){.project-preview .media{padding:20px}}

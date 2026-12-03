@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 test('Pause preserves the selected video frame and Resume continues',async({page})=>{
- await page.goto('/');const panel=page.locator('[data-project-media]');const video=panel.locator('video');
+ await page.goto('/');const panel=page.locator('#vid2tab-demo');const video=panel.locator('video');
  await expect(panel.getByRole('button',{name:'Play Vid2Tab demo',exact:true})).not.toHaveAttribute('aria-pressed',/./);
  await panel.getByRole('button',{name:'Play Vid2Tab demo',exact:true}).click();
  await expect.poll(()=>video.evaluate(v=>v.currentTime)).toBeGreaterThan(.2);
@@ -11,7 +11,7 @@ test('Pause preserves the selected video frame and Resume continues',async({page
 });
 test('mobile explains projects before media and exposes a coherent outline',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');
- for(const id of ['#vid2tab','#teachla']){const row=page.locator(id);const heading=await row.locator('h2').boundingBox();const media=await row.locator('.project-preview').boundingBox();expect(heading.y+heading.height).toBeLessThan(media.y);await expect(row.locator('.status')).toHaveCSS('font-size','12px');}
+ for(const id of ['#vid2tab','#speedate','#teachla']){const row=page.locator(id);const heading=await row.locator('h2').boundingBox();const media=await row.locator('.project-preview').boundingBox();expect(heading.y+heading.height).toBeLessThan(media.y);await expect(row.locator('.status')).toHaveCSS('font-size','12px');}
  await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
  await page.screenshot({path:'work/browser-artifacts/refinement-mobile.png',fullPage:true});
  await page.locator('#vid2tab').getByRole('button',{name:/Project details/}).click();
@@ -24,7 +24,7 @@ test('navigation reflects wordmark, direct hash and browser history',async({page
  await page.goto('/#about');await expect(about).toHaveAttribute('aria-current','location');
 });
 test('failed playback announces a visible recovery message without changing button role',async({page})=>{
- await page.route('**/assets/projects/vid2tab/demo.mp4',route=>route.abort());await page.goto('/');const panel=page.locator('[data-project-media]');
+ await page.route('**/assets/projects/vid2tab/demo.mp4',route=>route.abort());await page.goto('/');const panel=page.locator('#vid2tab-demo');
  await panel.getByRole('button',{name:'Play Vid2Tab demo',exact:true}).click();await expect(panel.getByRole('status')).toBeVisible();await expect(panel.getByRole('status')).toContainText('Video playback is unavailable');
  await expect(panel.getByRole('button',{name:'Pause Vid2Tab demo',exact:true})).not.toHaveAttribute('aria-pressed',/./);
 });
@@ -32,7 +32,7 @@ for(const finalState of ['playing','paused'])test(`a delayed video request respe
  let release;const gate=new Promise(resolve=>release=resolve);
  await page.route('**/assets/projects/vid2tab/demo.mp4',async route=>{await gate;await route.continue()});
  try{
-  await page.goto('/');const panel=page.locator('[data-project-media]');const control=panel.locator('.project-media-toggle');const video=panel.locator('video');
+  await page.goto('/');const panel=page.locator('#vid2tab-demo');const control=panel.locator('.project-media-toggle');const video=panel.locator('video');
   await control.click();await control.click();if(finalState==='playing')await control.click();
   release();await expect.poll(()=>video.evaluate(v=>v.readyState)).toBeGreaterThan(1);
   await expect(video).toHaveJSProperty('paused',finalState==='paused');

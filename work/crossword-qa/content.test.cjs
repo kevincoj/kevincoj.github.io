@@ -31,7 +31,7 @@ test('build renders every template before overwriting generated output',async()=
  const root=await mkdtemp(path.join(os.tmpdir(),'portfolio-content-'));
  try {
   await mkdir(path.join(root,'content'));await mkdir(path.join(root,'templates'));await mkdir(path.join(root,'outputs/portfolio-preview'),{recursive:true});
-  for(const name of ['site','vid2tab','teachla'])await writeFile(path.join(root,`content/${name}.json`),JSON.stringify({intro:'New copy'}));
+  for(const name of ['site','vid2tab','teachla','speedate'])await writeFile(path.join(root,`content/${name}.json`),JSON.stringify({intro:'New copy'}));
   await writeFile(path.join(root,'templates/index.html'),'<p>{{site.intro}}</p>');
   await writeFile(path.join(root,'templates/crosswords.html'),'<p>{{site.missing}}</p>');
   await writeFile(path.join(root,'outputs/portfolio-preview/index.html'),'Last good output');

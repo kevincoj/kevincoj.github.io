@@ -12,7 +12,7 @@ export function renderTemplate(template,content) {
   return template.replace(/\{\{([a-z][a-z0-9_]*)\.([a-z][a-z0-9_]*)\}\}/g,(_,group,field)=>{
     const key=`${group}.${field}`;
     const value=Object.hasOwn(content,group)&&Object.hasOwn(content[group],field)?content[group][field]:undefined;
-    if(key==='vid2tab.tags') {
+    if(key==='vid2tab.tags'||key==='speedate.tags') {
       if(!Array.isArray(value)||!value.length||value.length>25) throw Error(`Invalid content field ${key}: enter 1–25 tags.`);
       return value.map(tag=>`<li>${text(tag,key)}</li>`).join('');
     }
@@ -24,7 +24,7 @@ export function renderTemplate(template,content) {
   });
 }
 export async function buildContent(root=defaultRoot) {
-  const content=Object.fromEntries(await Promise.all(['site','vid2tab','teachla'].map(async name=>[name,JSON.parse(await readFile(path.join(root,`content/${name}.json`),'utf8'))])));
+  const content=Object.fromEntries(await Promise.all(['site','vid2tab','teachla','speedate'].map(async name=>[name,JSON.parse(await readFile(path.join(root,`content/${name}.json`),'utf8'))])));
   const pages=await Promise.all(['index','crosswords'].map(async name=>[name,renderTemplate(await readFile(path.join(root,`templates/${name}.html`),'utf8'),content)]));
   // Validate all pages first: a bad field never leaves a partially rendered preview.
   for(const [name,html] of pages) await writeFile(path.join(root,`outputs/portfolio-preview/${name}.html`),html);

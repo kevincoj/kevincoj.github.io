@@ -1,0 +1,30 @@
+{
+  "title": "Speedate",
+  "status": "Beta · macOS menu bar app",
+  "description": "Dates on screen. Events in my calendar. A macOS menu bar app I built to turn the dates I run into every day into calendar events in a few keystrokes.",
+  "tags": [
+    "Swift",
+    "SwiftUI + AppKit",
+    "Vision",
+    "NaturalLanguage",
+    "EventKit",
+    "Google Calendar API",
+    "Xcode"
+  ],
+  "story_title": "Speedate — dates to events, in a few keystrokes",
+  "heading_0": "The problem",
+  "body_0": "Copying dates from syllabi, Canvas and group chats into my calendar by hand was slow. Live Text could read them, but turning that text into events still felt clunky. I wanted something I could use every day without breaking my flow.",
+  "heading_1": "Syllabus → calendar",
+  "body_1": "Press ⇧⌘E, drag over a date or a whole syllabus, check the list, and press Enter. The popup appears in about 150 ms. One capture can find multiple events, with past dates unticked. Each row is editable from the keyboard: type “fri 3pm” or “in Royce Hall”, then add with one key.",
+  "heading_2": "Quick-add from anywhere",
+  "body_2": "Press ⇧⌘D and type “dinner with sam tmr 7”. Enter adds it for tomorrow at 7 PM. Quick-add also supports /move and /delete; “/cancel math 61 tue” cancels one class. Commands search only calendars I own, and changes have Undo. The menu bar keeps my last five adds one click away from opening in the calendar.",
+  "heading_3": "My approach",
+  "body_3": "I built the parser from scratch: shorthand like “tmr” and “11p”, context like “dinner 7” → 7 PM, deadlines like “due fri 11:59pm”, and locations like “Royce Hall 190”. It distinguishes course codes like “DIS 1A” from times, reads relative dates from when a message was written, and handles formats from “Thu 12-Nov” to “December 5, 2026”.",
+  "heading_4": "Private by design",
+  "body_4": "Apple’s Vision framework reads text on-device. No AI or cloud OCR; screen text never leaves the Mac. Only the final event goes to the calendar. Speedate supports Google Calendar through OAuth, with tokens stored in the macOS Keychain, and Apple Calendar.",
+  "heading_5": "Built for daily use",
+  "body_5": "Offline saves are queued and retried, and every add has Undo. Every reported bug becomes a permanent test: there are 100+ phrase and capture test cases, including real screenshots. Speedate is in beta and active development, built with Claude Code.",
+  "heading_6": "Under the hood",
+  "body_6": "Swift, SwiftUI + AppKit, Vision, NaturalLanguage, EventKit, Google Calendar API and Xcode.",
+  "source_url": "https://github.com/kevincoj/speedate"
+}

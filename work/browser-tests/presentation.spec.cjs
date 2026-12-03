@@ -22,7 +22,7 @@ test('shared frames reserve room for controls and scale to varied projects',asyn
  await page.goto('/');
  for(const width of [1280,768,390]){
   await page.setViewportSize({width,height:900});
-  for(const id of ['#vid2tab','#teachla']){
+  for(const id of ['#vid2tab','#speedate','#teachla']){
    const row=page.locator(id);const stage=await row.locator('.preview-stage').boundingBox();const control=await row.locator('.pause').boundingBox();const frame=await row.locator('.media').boundingBox();
    expect(control.y).toBeGreaterThanOrEqual(stage.y+stage.height);expect(control.width).toBeGreaterThanOrEqual(72);expect(control.height).toBeGreaterThanOrEqual(44);
    expect(stage.x-frame.x).toBeGreaterThanOrEqual(16);await expect(row.locator('.project-preview figcaption')).toBeVisible();
@@ -31,7 +31,7 @@ test('shared frames reserve room for controls and scale to varied projects',asyn
  }
  // Clearly labeled fixtures exercise layout only, never published content.
  await page.evaluate(()=>{const source=document.querySelector('#teachla');for(const [i,color] of ['#101010','#ef3340','#ffffff','#d7e4c7'].entries()){const clone=source.cloneNode(true);clone.id='fixture-'+i;clone.querySelector('h2').textContent='Design fixture: a longer project title '+i;clone.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));const stage=clone.querySelector('.preview-stage');stage.replaceChildren();stage.style.background=color;source.after(clone)}});
- expect(await page.locator('article.project').count()).toBe(6);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ expect(await page.locator('article.project').count()).toBe(7);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 test('native details remain available without JavaScript',async({browser})=>{
