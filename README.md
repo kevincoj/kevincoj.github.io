@@ -34,3 +34,11 @@ npm run build
 ```
 
 Website runtime: `outputs/portfolio-preview/`. Build output: `dist/`. Content/editor configuration: `content/` and `.pages.yml`. Do not edit generated `index.html` or `crosswords.html` directly; use their templates. Keep `.env*` files and backend credentials private.
+
+## Speedate
+
+Speedate uses the shared homepage project layout and inline Project details
+expander. Edit its copy in `content/speedate.json` and markup in
+`templates/index.html`. The full demo GIF plays only after Play; Pause restores
+the checklist poster. It also pauses when leaving the viewport, hiding the tab,
+or enabling reduced motion. Expanded notes contain no repeated media.
