@@ -192,3 +192,4 @@ html:not(.js) .project .explore[data-details]{display:none}
 .project-preview .preview-stage{background:var(--demo-mat)}
 .project .explore:hover,.project .project-media-toggle:hover{background:var(--demo-mat);color:#171715}
 @media(max-width:700px){.project-preview .media{padding:20px}}
+.project-story .story-steps{margin:22px 0 4px}.project-story .story-steps picture,.project-story .story-steps img{display:block;width:100%;height:auto}
